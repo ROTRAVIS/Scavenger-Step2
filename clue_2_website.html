@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clue #2 — Rogan's Scavenger Hunt</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: #f8f1e5;
+            background-image: radial-gradient(#d8c3ab 1px, transparent 1px);
+            background-size: 22px 22px;
+            overflow-x: hidden;
+        }
+        .font-serif-warm {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .font-handwriting {
+            font-family: 'Caveat', cursive;
+        }
+        .washi-tape {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2.5deg);
+            width: 112px;
+            height: 26px;
+            background: rgba(153, 27, 27, 0.78);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+            backdrop-filter: blur(2px);
+            border-radius: 2px;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            15%, 45%, 75% { transform: translateX(-8px); }
+            30%, 60%, 90% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out both;
+        }
+    </style>
+</head>
+<body class="text-stone-800 flex flex-col min-h-screen relative">
+
+    <!-- Subtle Top Bar -->
+    <header class="w-full px-5 py-4 flex items-center justify-between max-w-4xl mx-auto z-20">
+        <div class="flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-red-900">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-800 animate-pulse"></span>
+            <span>Clue #2</span>
+        </div>
+        <button id="open-edit-btn" type="button"
+            class="px-3.5 py-1.5 rounded-full bg-red-900/10 hover:bg-red-900/20 border border-red-900/20 text-xs font-semibold text-red-950 transition cursor-pointer">
+            Customize Clue
+        </button>
+    </header>
+
+    <!-- Main Centered Scrapbook Card -->
+    <main class="flex-1 flex items-center justify-center p-5 z-10">
+        <!-- Locked Clue View -->
+        <section id="riddle-card" class="w-full max-w-lg animate-fade-in-up">
+            <div class="relative rounded-3xl bg-[#fffdf9] border-2 border-dashed border-amber-800/35 shadow-[0_18px_45px_rgba(107,33,33,0.14)] p-7 sm:p-10">
+                <div class="washi-tape"></div>
+
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-red-900/80 mb-2 text-center mt-2">
+                    Rogan's Scavenger Hunt
+                </p>
+                <h1 id="riddle-title" class="font-serif-warm text-4xl sm:text-5xl font-bold text-red-950 text-center mb-1">
+                    Clue #2
+                </h1>
+                <p class="font-handwriting text-2xl text-amber-800 text-center mb-6">
+                    a cozy mystery by the fireplace
+                </p>
+
+                <div class="rounded-2xl bg-amber-50/80 border border-amber-200/90 p-5 sm:p-6 mb-6">
+                    <p id="riddle-text" class="font-serif-warm italic text-xl sm:text-2xl text-stone-800 text-center leading-relaxed">
+                        "I come as three but I'm enough for two. You pulled me apart, but I only grew!"
+                    </p>
+                </div>
+
+                <form id="riddle-form" class="space-y-4">
+                    <div>
+                        <label for="answer-input" class="sr-only">Your Answer</label>
+                        <input id="answer-input" type="text" autocomplete="off" placeholder="Type your answer..."
+                            class="w-full px-4 py-3.5 rounded-xl bg-amber-50/60 border-2 border-amber-800/25 text-stone-900 placeholder-stone-400 text-center font-medium text-base focus:outline-none focus:border-red-800 focus:ring-2 focus:ring-red-800/15 transition">
+                    </div>
+
+                    <p id="error-msg" class="hidden text-xs text-red-700 text-center font-semibold">
+                        Not quite right—try again, Trinity!
+                    </p>
+
+                    <button type="submit"
+                        class="w-full py-3.5 rounded-xl bg-red-900 hover:bg-red-950 text-amber-50 font-bold text-sm tracking-wide shadow-lg shadow-red-900/20 transition cursor-pointer">
+                        Unlock Clue #2
+                    </button>
+                </form>
+
+                <div class="mt-6 pt-5 border-t border-amber-200/70 text-center">
+                    <button id="hint-toggle-btn" type="button" class="text-xs text-amber-900/80 hover:text-red-900 underline underline-offset-4 transition cursor-pointer">
+                        Need a hint?
+                    </button>
+                    <p id="hint-box" class="hidden mt-3 text-xs text-red-950 bg-amber-100/90 border border-amber-300/80 rounded-xl px-4 py-2.5">
+                        Hint: We love doing cheese pulls here!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Unlocked Reveal View -->
+        <section id="reveal-card" class="hidden w-full max-w-lg animate-fade-in-up">
+            <div class="relative rounded-3xl bg-[#fffdf9] border-2 border-emerald-800/30 shadow-[0_18px_45px_rgba(6,78,59,0.14)] p-8 sm:p-10 text-center">
+                <div class="washi-tape"></div>
+
+                <div class="w-16 h-16 mx-auto mb-4 mt-2 rounded-full bg-emerald-100 border border-emerald-300 flex items-center justify-center text-3xl">
+                    ☕
+                </div>
+                <p class="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-800 mb-2">
+                    You Solved It!
+                </p>
+                <h2 class="font-serif-warm text-4xl font-bold text-emerald-950 mb-4">
+                    Clue #2 Unlocked
+                </h2>
+                <p id="reveal-message" class="text-stone-700 text-base leading-relaxed mb-7">
+                    You are dominating, that's my girl! I love eating Chilli's with you!
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a id="next-link-btn" href="#" target="_blank" rel="noopener noreferrer"
+                        class="hidden px-6 py-3 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-amber-50 font-bold text-sm transition">
+                        Go to Clue #3 →
+                    </a>
+                    <button id="try-again-btn" type="button"
+                        class="px-6 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-red-950 font-semibold text-sm transition cursor-pointer">
+                        ↺ Back to Clue
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Customize Drawer -->
+    <div id="edit-overlay" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div id="edit-drawer" class="absolute top-0 right-0 h-full w-full max-w-md bg-[#fffdf9] border-l border-amber-200 p-6 flex flex-col translate-x-full transition-transform duration-300 shadow-2xl">
+            <div class="flex items-center justify-between pb-4 border-b border-amber-200">
+                <h2 class="text-base font-bold text-red-950">Customize Clue #2</h2>
+                <button id="close-edit-btn" type="button" class="text-stone-500 hover:text-red-900 text-xl leading-none cursor-pointer">&times;</button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto py-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-stone-600 mb-1">Page Title</label>
+                    <input id="cfg-title" type="text" class="w-full px-3 py-2 rounded-lg bg-amber-50/70 border border-amber-300 text-sm text-stone-900 focus:outline-none focus:border-red-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-stone-600 mb-1">Riddle / Clue Text</label>
+                    <textarea id="cfg-riddle" rows="3" class="w-full px-3 py-2 rounded-lg bg-amber-50/70 border border-amber-300 text-sm text-stone-900 focus:outline-none focus:border-red-800"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-stone-600 mb-1">Correct Answer (case-insensitive)</label>
+                    <input id="cfg-answer" type="text" class="w-full px-3 py-2 rounded-lg bg-amber-50/70 border border-amber-300 text-sm text-stone-900 focus:outline-none focus:border-red-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-stone-600 mb-1">Hint</label>
+                    <input id="cfg-hint" type="text" class="w-full px-3 py-2 rounded-lg bg-amber-50/70 border border-amber-300 text-sm text-stone-900 focus:outline-none focus:border-red-800">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-stone-600 mb-1">Reveal Message (shown when solved)</label>
+                    <textarea id="cfg-reveal" rows="3" class="w-full px-3 py-2 rounded-lg bg-amber-50/70 border border-amber-300 text-sm text-stone-900 focus:outline-none focus:border-red-800"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-stone-600 mb-1">Optional Clue #3 Website URL</label>
+                    <input id="cfg-url" type="url" placeholder="https://example.com" class="w-full px-3 py-2 rounded-lg bg-amber-50/70 border border-amber-300 text-sm text-stone-900 focus:outline-none focus:border-red-800">
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-amber-200 flex gap-3">
+                <button id="reset-btn" type="button" class="px-4 py-2.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-xs font-semibold text-red-950 cursor-pointer">
+                    Reset
+                </button>
+                <button id="save-btn" type="button" class="flex-1 py-2.5 rounded-lg bg-red-900 hover:bg-red-950 text-amber-50 text-sm font-bold cursor-pointer">
+                    Save Changes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'clue_2_site_v1';
+        const DEFAULT_DATA = {
+            title: 'Clue #2',
+            riddle: '"I\'m warm in your hands on a chilly winter night, topped with little clouds of fluffy white. What am I?"',
+            answer: 'Chilli's',
+            hint: 'A favorite sweet chocolatey winter drink!',
+            reveal: "Nice job, Trinity! You're on a roll—head to your next website clue below.",
+            nextUrl: ''
+        };
+
+        let data = loadData();
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? { ...DEFAULT_DATA, ...JSON.parse(raw) } : { ...DEFAULT_DATA };
+            } catch (e) {
+                return { ...DEFAULT_DATA };
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {
+                // ignore storage errors
+            }
+        }
+
+        function applyData() {
+            document.getElementById('riddle-title').textContent = data.title;
+            document.getElementById('riddle-text').textContent = data.riddle;
+            document.getElementById('hint-box').textContent = data.hint ? `Hint: ${data.hint}` : '';
+            document.getElementById('reveal-message').textContent = data.reveal;
+
+            const nextBtn = document.getElementById('next-link-btn');
+            if (data.nextUrl && data.nextUrl.trim()) {
+                nextBtn.href = data.nextUrl.trim();
+                nextBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.add('hidden');
+            }
+        }
+
+        // Clue form submission
+        const form = document.getElementById('riddle-form');
+        const input = document.getElementById('answer-input');
+        const errorMsg = document.getElementById('error-msg');
+        const riddleCard = document.getElementById('riddle-card');
+        const revealCard = document.getElementById('reveal-card');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const guess = input.value.trim().toLowerCase();
+            const expected = data.answer.trim().toLowerCase();
+            if (guess === expected) {
+                errorMsg.classList.add('hidden');
+                riddleCard.classList.add('hidden');
+                revealCard.classList.remove('hidden');
+            } else {
+                errorMsg.classList.remove('hidden');
+                riddleCard.classList.remove('animate-shake');
+                void riddleCard.offsetWidth;
+                riddleCard.classList.add('animate-shake');
+                input.select();
+            }
+        });
+
+        document.getElementById('hint-toggle-btn').addEventListener('click', () => {
+            document.getElementById('hint-box').classList.toggle('hidden');
+        });
+
+        document.getElementById('try-again-btn').addEventListener('click', () => {
+            input.value = '';
+            revealCard.classList.add('hidden');
+            riddleCard.classList.remove('hidden');
+        });
+
+        // Customize drawer
+        const overlay = document.getElementById('edit-overlay');
+        const drawer = document.getElementById('edit-drawer');
+
+        function openDrawer() {
+            document.getElementById('cfg-title').value = data.title;
+            document.getElementById('cfg-riddle').value = data.riddle;
+            document.getElementById('cfg-answer').value = data.answer;
+            document.getElementById('cfg-hint').value = data.hint;
+            document.getElementById('cfg-reveal').value = data.reveal;
+            document.getElementById('cfg-url').value = data.nextUrl;
+            overlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                overlay.classList.remove('opacity-0');
+                drawer.classList.remove('translate-x-full');
+            });
+        }
+
+        function closeDrawer() {
+            overlay.classList.add('opacity-0');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+        }
+
+        document.getElementById('open-edit-btn').addEventListener('click', openDrawer);
+        document.getElementById('close-edit-btn').addEventListener('click', closeDrawer);
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) closeDrawer(); });
+
+        document.getElementById('save-btn').addEventListener('click', () => {
+            data = {
+                title: document.getElementById('cfg-title').value.trim() || DEFAULT_DATA.title,
+                riddle: document.getElementById('cfg-riddle').value.trim() || DEFAULT_DATA.riddle,
+                answer: document.getElementById('cfg-answer').value.trim() || DEFAULT_DATA.answer,
+                hint: document.getElementById('cfg-hint').value.trim(),
+                reveal: document.getElementById('cfg-reveal').value.trim() || DEFAULT_DATA.reveal,
+                nextUrl: document.getElementById('cfg-url').value.trim()
+            };
+            saveData();
+            applyData();
+            closeDrawer();
+        });
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            data = { ...DEFAULT_DATA };
+            saveData();
+            applyData();
+            openDrawer();
+        });
+
+        applyData();
+    </script>
+</body>
+</html>
